@@ -87,7 +87,6 @@ class CatPong:
                 self.screen.fill((30, 30, 50))
 
             self.ball.draw(self.screen)
-
             pygame.display.flip()
             self.clock.tick(self.config["fps"])
 
