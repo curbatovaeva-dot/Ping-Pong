@@ -1,6 +1,7 @@
 import pygame
 import sys
 import random
+import os
 
 
 # --- БАЗОВЫЙ КЛАСС (НАСЛЕДОВАНИЕ) ---
@@ -37,10 +38,39 @@ class Ball(GameObject):
 class CatPong:
     def __init__(self):
         pygame.init()
-        self.screen = pygame.display.set_mode((1200, 800))
+        self.config = {
+            "width": 1200, "height": 800, "fps": 60,
+            "text_color": (255, 255, 255)
+        }
+
+        self.screen = pygame.display.set_mode((self.config["width"], self.config["height"]))
         pygame.display.set_caption("Милый Пинг-Понг")
+
+        self.set_icon()
         self.clock = pygame.time.Clock()
-        self.ball = Ball(600, 400, 15)
+
+        # --- ЗАГРУЗКА КАРТИНОК ---
+        self.bg_img = self.load_image("bg.png", (self.config["width"], self.config["height"]))
+
+        self.ball = Ball(self.config["width"] // 2, self.config["height"] // 2, 15)
+
+    def set_icon(self):
+        if os.path.exists("icon.png"):
+            try:
+                img = pygame.image.load("icon.png").convert_alpha()
+                rect = img.get_bounding_rect()
+                pygame.display.set_icon(img.subsurface(rect))
+            except Exception as e:
+                print(f"Ошибка иконки: {e}")
+
+    def load_image(self, filename, size):
+        if os.path.exists(filename):
+            try:
+                img = pygame.image.load(filename).convert_alpha()
+                return pygame.transform.smoothscale(img, size)
+            except Exception as e:
+                print(f"Ошибка загрузки {filename}: {e}")
+        return None
 
     def run(self):
         while True:
@@ -50,11 +80,16 @@ class CatPong:
                     sys.exit()
 
             self.ball.move()
-            self.screen.fill((30, 30, 50))
+
+            if self.bg_img:
+                self.screen.blit(self.bg_img, (0, 0))
+            else:
+                self.screen.fill((30, 30, 50))
+
             self.ball.draw(self.screen)
 
             pygame.display.flip()
-            self.clock.tick(60)
+            self.clock.tick(self.config["fps"])
 
 
 if __name__ == "__main__":
