@@ -97,6 +97,12 @@ class CatPong:
                 print(f"Ошибка загрузки {filename}: {e}")
         return None
 
+    def reset_ball(self):
+        self.ball.x = self.table_rect.centerx - self.ball.radius
+        self.ball.y = self.table_rect.centery - self.ball.radius
+        self.ball.speed_x = 8 * random.choice((1, -1))
+        self.ball.speed_y = 8 * random.choice((1, -1))
+    
     def run(self):
         while True:
             for event in pygame.event.get():
@@ -106,12 +112,37 @@ class CatPong:
 
             self.ball.move()
 
+            # Отскоки мяча от верхней и нижней границы стола
+            if self.ball.y <= self.table_rect.top:
+                self.ball.y = self.table_rect.top
+                self.ball.speed_y *= -1
+            elif self.ball.y + self.ball.height >= self.table_rect.bottom:
+                self.ball.y = self.table_rect.bottom - self.ball.height - 2
+                self.ball.speed_y *= -1
+
+            # Управление левой лапкой (W / S)
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_w] and self.paw_left.y > self.table_rect.top:
+                self.paw_left.y -= 14
+            if keys[pygame.K_s] and self.paw_left.y < self.table_rect.bottom - self.paw_left.height:
+                self.paw_left.y += 14
+
+            # Отскок мяча от левой лапки
+            if self.ball.speed_x < 0 and self.ball.get_rect().colliderect(self.paw_left.get_rect()):
+                self.ball.speed_x *= -1
+                self.ball.x = self.paw_left.x + self.paw_left.width
+
+            # Отрисовка фона (код напарницы)
             if self.bg_img:
                 self.screen.blit(self.bg_img, (0, 0))
             else:
                 self.screen.fill((30, 30, 50))
 
+            # Отрисовка объектов
+            self.paw_left.draw(self.screen)
+            self.paw_right.draw(self.screen)
             self.ball.draw(self.screen)
+
             pygame.display.flip()
             self.clock.tick(self.config["fps"])
 
