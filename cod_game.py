@@ -34,6 +34,20 @@ class Ball(GameObject):
         pygame.draw.circle(screen, (200, 200, 200), (center_x, center_y), self.radius)
 
 
+# --- КЛАСС ЛАПКИ ---
+class Paw(GameObject):
+    def __init__(self, x, y, image=None):
+        super().__init__(x, y, 100, 100)
+        self.image = image
+
+    def draw(self, screen):
+        if self.image:
+            screen.blit(self.image, (self.x, self.y))
+        else:
+            # Заглушка, если нет картинки
+            pygame.draw.rect(screen, (255, 150, 150), (self.x, self.y, self.width, self.height))
+
+
 # --- ГЛАВНЫЙ КЛАСС ИГРЫ ---
 class CatPong:
     def __init__(self):
@@ -51,8 +65,19 @@ class CatPong:
 
         # --- ЗАГРУЗКА КАРТИНОК ---
         self.bg_img = self.load_image("bg.png", (self.config["width"], self.config["height"]))
+        
+        # ГРАНИЦЫ ИГРОВОГО ПОЛЯ
+        self.table_rect = pygame.Rect(210, 185, 780, 430)
 
-        self.ball = Ball(self.config["width"] // 2, self.config["height"] // 2, 15)
+        # Загружаем картинку лапки (если файла нет, будет заглушка)
+        self.paw_left_img = self.load_image("paw.png", (100, 100))
+
+        # Создаем лапки
+        self.paw_left = Paw(self.table_rect.left + 10, self.table_rect.centery - 50, self.paw_left_img)
+        self.paw_right = Paw(self.table_rect.right - 110, self.table_rect.centery - 50)
+        
+        # Мяч теперь появляется в центре стола, а не в центре экрана
+        self.ball = Ball(self.table_rect.centerx, self.table_rect.centery, 15)
 
     def set_icon(self):
         if os.path.exists("icon.png"):
