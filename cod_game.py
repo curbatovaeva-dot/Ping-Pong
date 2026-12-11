@@ -73,8 +73,16 @@ class CatPong:
         self.paw_left_img = self.load_image("paw.png", (100, 100))
 
         # Создаем лапки
+        self.paw_left_img = self.load_image("paw.png", (100, 100))
+        if self.paw_left_img:
+            self.paw_left_img = self.remove_white_bg(self.paw_left_img)
+
+        self.paw_right_img = self.load_image("paw1.png", (100, 100))
+        if self.paw_right_img:
+            self.paw_right_img = self.remove_white_bg(self.paw_right_img)
+
         self.paw_left = Paw(self.table_rect.left + 10, self.table_rect.centery - 50, self.paw_left_img)
-        self.paw_right = Paw(self.table_rect.right - 110, self.table_rect.centery - 50)
+        self.paw_right = Paw(self.table_rect.right - 110, self.table_rect.centery - 50, self.paw_right_img)
         
         # Мяч теперь появляется в центре стола, а не в центре экрана
         self.ball = Ball(self.table_rect.centerx, self.table_rect.centery, 15)
@@ -96,6 +104,28 @@ class CatPong:
             except Exception as e:
                 print(f"Ошибка загрузки {filename}: {e}")
         return None
+
+    def remove_grey_bg(self, image):
+        if not image: return None
+        surface = pygame.Surface(image.get_size(), pygame.SRCALPHA)
+        surface.blit(image, (0, 0))
+        for x in range(surface.get_width()):
+            for y in range(surface.get_height()):
+                r, g, b, a = surface.get_at((x, y))
+                if abs(r - g) < 15 and abs(g - b) < 15 and 180 < r < 230:
+                    surface.set_at((x, y), (0, 0, 0, 0))
+        return surface
+
+    def remove_white_bg(self, image):
+        if not image: return None
+        surface = pygame.Surface(image.get_size(), pygame.SRCALPHA)
+        surface.blit(image, (0, 0))
+        for x in range(surface.get_width()):
+            for y in range(surface.get_height()):
+                r, g, b, a = surface.get_at((x, y))
+                if r > 240 and g > 240 and b > 240:
+                    surface.set_at((x, y), (0, 0, 0, 0))
+        return surface
 
     def reset_ball(self):
         self.ball.x = self.table_rect.centerx - self.ball.radius
