@@ -87,6 +87,11 @@ class CatPong:
         # Мяч теперь появляется в центре стола, а не в центре экрана
         self.ball = Ball(self.table_rect.centerx, self.table_rect.centery, 15)
 
+        # Счет и режим игры
+        self.score_left = 0
+        self.score_right = 0
+        self.game_mode = "ai"  # По умолчанию играем с ИИ
+
     def set_icon(self):
         if os.path.exists("icon.png"):
             try:
@@ -142,7 +147,7 @@ class CatPong:
 
             self.ball.move()
 
-            # Отскоки мяча от верхней и нижней границы стола
+            # Отскоки мяча от стен
             if self.ball.y <= self.table_rect.top:
                 self.ball.y = self.table_rect.top
                 self.ball.speed_y *= -1
@@ -150,28 +155,50 @@ class CatPong:
                 self.ball.y = self.table_rect.bottom - self.ball.height - 2
                 self.ball.speed_y *= -1
 
-            # Управление левой лапкой (W / S)
             keys = pygame.key.get_pressed()
+
+            # Управление левой лапкой (W / S)
             if keys[pygame.K_w] and self.paw_left.y > self.table_rect.top:
                 self.paw_left.y -= 14
             if keys[pygame.K_s] and self.paw_left.y < self.table_rect.bottom - self.paw_left.height:
                 self.paw_left.y += 14
 
-            # Отскок мяча от левой лапки
+            # Управление правой лапкой (Стрелочки)
+            if keys[pygame.K_UP] and self.paw_right.y > self.table_rect.top:
+                self.paw_right.y -= 14
+            if keys[pygame.K_DOWN] and self.paw_right.y < self.table_rect.bottom - self.paw_right.height:
+                self.paw_right.y += 14
+
+            # Отскок мяча от лапок
             if self.ball.speed_x < 0 and self.ball.get_rect().colliderect(self.paw_left.get_rect()):
                 self.ball.speed_x *= -1
                 self.ball.x = self.paw_left.x + self.paw_left.width
+            elif self.ball.speed_x > 0 and self.ball.get_rect().colliderect(self.paw_right.get_rect()):
+                self.ball.speed_x *= -1
+                self.ball.x = self.paw_right.x - self.ball.width
 
-            # Отрисовка фона (код напарницы)
+            # Логика голов
+            if self.ball.x < self.table_rect.left:
+                self.score_right += 1
+                self.reset_ball()
+            elif self.ball.x > self.table_rect.right:
+                self.score_left += 1
+                self.reset_ball()
+
+            # Отрисовка (твой старый код + вывод счета)
             if self.bg_img:
                 self.screen.blit(self.bg_img, (0, 0))
             else:
                 self.screen.fill((30, 30, 50))
 
-            # Отрисовка объектов
             self.paw_left.draw(self.screen)
             self.paw_right.draw(self.screen)
             self.ball.draw(self.screen)
+
+            # Вывод счета на экран (пока просто белым текстом по центру сверху)
+            font = pygame.font.SysFont("arial", 60, bold=True)
+            score_text = font.render(f"{self.score_left}  :  {self.score_right}", True, (255, 255, 255))
+            self.screen.blit(score_text, (self.config["width"] // 2 - score_text.get_width() // 2, 30))
 
             pygame.display.flip()
             self.clock.tick(self.config["fps"])
