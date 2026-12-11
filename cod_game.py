@@ -163,11 +163,24 @@ class CatPong:
             if keys[pygame.K_s] and self.paw_left.y < self.table_rect.bottom - self.paw_left.height:
                 self.paw_left.y += 14
 
-            # Управление правой лапкой (Стрелочки)
-            if keys[pygame.K_UP] and self.paw_right.y > self.table_rect.top:
-                self.paw_right.y -= 14
-            if keys[pygame.K_DOWN] and self.paw_right.y < self.table_rect.bottom - self.paw_right.height:
-                self.paw_right.y += 14
+            # Управление правой лапкой
+            if self.game_mode == "pvp":
+                # Если играем вдвоем - управление стрелочками
+                if keys[pygame.K_UP] and self.paw_right.y > self.table_rect.top:
+                    self.paw_right.y -= 14
+                if keys[pygame.K_DOWN] and self.paw_right.y < self.table_rect.bottom - self.paw_right.height:
+                    self.paw_right.y += 14
+            else:
+            # Если играем с ИИ - лапка сама тянется к мячу
+                if self.ball.speed_x > 0: # ИИ двигается только когда мяч летит в его сторону
+                    if self.paw_right.y + 50 < self.ball.y + self.ball.radius:
+                        self.paw_right.y += 12
+                    elif self.paw_right.y + 50 > self.ball.y + self.ball.radius:
+                        self.paw_right.y -= 12
+                
+                # Чтобы ИИ не вылетал за пределы стола
+                self.paw_right.y = max(self.table_rect.top, 
+                                       min(self.paw_right.y, self.table_rect.bottom - self.paw_right.height))
 
             # Отскок мяча от лапок
             if self.ball.speed_x < 0 and self.ball.get_rect().colliderect(self.paw_left.get_rect()):
