@@ -2,6 +2,8 @@
 __pycache__/
 *.py[codz]
 *$py.class
+highscore.txt
+.vscode/
 
 # C extensions
 *.so
