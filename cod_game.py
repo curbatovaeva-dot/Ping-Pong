@@ -137,6 +137,9 @@ class CatPong:
         self.ball.y = self.table_rect.centery - self.ball.radius
         self.ball.speed_x = 8 * random.choice((1, -1))
         self.ball.speed_y = 8 * random.choice((1, -1))
+
+    def check_highscore(self):
+        pass
     
     def run(self):
         while True:
