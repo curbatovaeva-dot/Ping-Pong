@@ -12,6 +12,6 @@ if __name__ == '__main__':
     
     args = parser.parse_args()
 
-    # Создаем игру и передаем туда имя игрока
+    # Создаем игру и передаем туда имя игрока и сложность (в класс игры)
     game = CatPong(player_name=args.player, difficulty=args.difficulty)
     game.run()

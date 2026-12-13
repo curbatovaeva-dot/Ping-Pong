@@ -12,6 +12,10 @@ class CatPong:
         """Инициализация игры, загрузка ресурсов и настройка экрана"""
         pygame.init()
         self.player_name = player_name
+        self.difficulty = difficulty
+        if self.difficulty == "easy": self.ball_speed = 5
+        elif self.difficulty == "hard": self.ball_speed = 12
+        else: self.ball_speed = 8
         
         # --- НОВОЕ: Настройка сложности ---
         self.difficulty = difficulty
@@ -159,7 +163,8 @@ class CatPong:
         return pygame.Rect(0, 0, self.config["width"], self.config["height"]), pygame.Rect(0, 0, 0, 0)
         
     def draw_game(self): 
-        pass
+        self.btn_pause_rect = pygame.Rect(0, 0, 0, 0)
+        self.btn_menu_rect = pygame.Rect(0, 0, 0, 0)
         
     def draw_pause(self): 
         return pygame.Rect(0,0,0,0), pygame.Rect(0,0,0,0)
@@ -187,9 +192,22 @@ class CatPong:
                             self.state = "game"
                             self.game_mode = "pvp"
                             self.reset_game()
+                    elif self.state == "game":
+                        if self.btn_pause_rect.collidepoint(event.pos):
+                            self.state = "pause"
+                        elif self.btn_menu_rect.collidepoint(event.pos):
+                            self.state = "menu"
+                    elif self.state == "pause":
+                        btn_resume, btn_menu = self.draw_pause()
+                        if btn_resume.collidepoint(event.pos):
+                            self.state = "game"
+                        elif btn_menu.collidepoint(event.pos):
+                            self.state = "menu"
 
             if self.state == "menu":
                 self.draw_menu()
+            elif self.state == "pause":
+                self.draw_pause()           
             elif self.state == "game":
                 self.ball.move()
                 if self.ball.y <= self.table_rect.top:
