@@ -6,8 +6,8 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'docs'
-copyright = '2026, Eva'
+project = 'Милый Пинг-Понг'
+copyright = '2026, Ева Курбатова и Артем Ширшов'
 author = 'Eva'
 import os
 import sys
