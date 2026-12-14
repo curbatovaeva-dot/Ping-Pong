@@ -153,6 +153,7 @@ class CatPong:
         self.ball.speed_y = self.ball_speed * random.choice((1, -1))
 
     def draw_menu(self):
+        """Отрисовывает экран главного меню: фон, стол, заголовок, рекорд и кнопки выбора режима"""
         if self.bg_img: self.screen.blit(self.bg_img, (0, 0))
         if self.menu_table_img:
             rect = self.menu_table_img.get_rect(center=(self.config["width"] // 2, self.config["height"] // 2 + 20))
@@ -189,6 +190,7 @@ class CatPong:
         return btn_ai_rect, btn_pvp_rect
 
     def draw_game(self):
+        """Отрисовывает игровой процесс: фон, стол, котов, лапки, мяч, счёт и кнопки паузы/меню"""
         if self.bg_img: self.screen.blit(self.bg_img, (0, 0))
 
         if self.game_table_img:
@@ -222,6 +224,7 @@ class CatPong:
                          border_radius=3)
 
     def draw_pause(self):
+        """Отрисовывает экран паузы с затемнением фона и кнопками «Продолжить» и «В меню»"""
         overlay = pygame.Surface((self.config["width"], self.config["height"]))
         overlay.set_alpha(150)
         overlay.fill((0, 0, 0))
@@ -248,6 +251,7 @@ class CatPong:
         return btn_resume, btn_menu
 
     def save_result_json(self):
+        """Сохраняет результаты текущей игровой сессии в файл results/results.json"""
         data = {
             "player": self.player_name,
             "date": str(datetime.datetime.now()),
