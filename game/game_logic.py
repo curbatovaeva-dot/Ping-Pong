@@ -19,15 +19,6 @@ class CatPong:
         elif self.difficulty == "hard": self.ball_speed = 12
         else: self.ball_speed = 8
         
-        # --- НОВОЕ: Настройка сложности ---
-        self.difficulty = difficulty
-        if self.difficulty == "easy":
-            self.ball_speed = 5
-        elif self.difficulty == "hard":
-            self.ball_speed = 12
-        else:
-            self.ball_speed = 8  # normal
-        
         self.config = {
             "width": 1200, "height": 800, "fps": 60,
             "text_color": (255, 255, 255)
@@ -106,8 +97,9 @@ class CatPong:
 
     def check_highscore(self):
         """Проверяет, побит ли текущий рекорд"""
-        if self.score_left > self.highscore:
-            self.save_highscore(self.score_left)
+        best_score = max(self.score_left, self.score_right)
+        if best_score > self.highscore:
+            self.save_highscore(best_score)
 
     def load_image(self, filename, size):
         """Загружает картинку и масштабирует её под нужный размер"""
@@ -276,11 +268,6 @@ class CatPong:
         """
         while True:
             for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    self.save_result_json()
-                    pygame.quit()
-                    sys.exit()
-
                 if event.type == pygame.QUIT:
                     self.save_result_json()
                     pygame.quit()
