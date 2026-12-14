@@ -27,10 +27,15 @@ class Ball(GameObject):
         self.y += self.speed_y
 
     def draw(self, screen):
-        """Отрисовывает мяч (котика) на экране"""
         center_x = int(self.x + self.radius)
         center_y = int(self.y + self.radius)
         pygame.draw.circle(screen, (200, 200, 200), (center_x, center_y), self.radius)
+        pygame.draw.circle(screen, (200, 200, 200), (center_x - 10, center_y - 12), 7)
+        pygame.draw.circle(screen, (200, 200, 200), (center_x + 10, center_y - 12), 7)
+        pygame.draw.circle(screen, (255, 150, 150), (center_x - 10, center_y - 12), 4)
+        pygame.draw.circle(screen, (255, 150, 150), (center_x + 10, center_y - 12), 4)
+        pygame.draw.circle(screen, (0, 0, 0), (center_x - 5, center_y - 2), 2)
+        pygame.draw.circle(screen, (0, 0, 0), (center_x + 5, center_y - 2), 2)
 
 # --- КЛАСС ЛАПКИ ---
 class Paw(GameObject):

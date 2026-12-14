@@ -3,6 +3,8 @@ import sys
 import os
 import random
 from .entities import Ball, Paw
+import json
+import datetime
 
 
 class CatPong:
@@ -158,17 +160,114 @@ class CatPong:
         self.ball.speed_x = self.ball_speed * random.choice((1, -1))
         self.ball.speed_y = self.ball_speed * random.choice((1, -1))
 
-    def draw_menu(self): 
-        # Временная заглушка: создаем невидимые кнопки на весь экран
-        return pygame.Rect(0, 0, self.config["width"], self.config["height"]), pygame.Rect(0, 0, 0, 0)
-        
-    def draw_game(self): 
-        self.btn_pause_rect = pygame.Rect(0, 0, 0, 0)
-        self.btn_menu_rect = pygame.Rect(0, 0, 0, 0)
-        
-    def draw_pause(self): 
-        return pygame.Rect(0,0,0,0), pygame.Rect(0,0,0,0)
-    
+    def draw_menu(self):
+        if self.bg_img: self.screen.blit(self.bg_img, (0, 0))
+        if self.menu_table_img:
+            rect = self.menu_table_img.get_rect(center=(self.config["width"] // 2, self.config["height"] // 2 + 20))
+            self.screen.blit(self.menu_table_img, rect)
+
+        title_bg = pygame.Surface((700, 100), pygame.SRCALPHA)
+        title_bg.fill((0, 0, 0, 150))
+        self.screen.blit(title_bg, (self.config["width"] // 2 - 350, 30))
+        title = self.font_large.render("Милый Пинг-Понг", True, (255, 255, 255))
+        self.screen.blit(title, (self.config["width"] // 2 - title.get_width() // 2, 40))
+
+        hs_text = self.font_small.render(f"Лучший счет: {self.highscore}", True, (255, 255, 255))
+        self.screen.blit(hs_text, (self.config["width"] // 2 - hs_text.get_width() // 2, 150))
+
+        mouse_pos = pygame.mouse.get_pos()
+        btn_ai_rect = pygame.Rect(self.config["width"] // 2 - 200, 600, 400, 60)
+        btn_pvp_rect = pygame.Rect(self.config["width"] // 2 - 200, 680, 400, 60)
+
+        color_ai = (255, 200, 50) if btn_ai_rect.collidepoint(mouse_pos) else (255, 170, 0)
+        pygame.draw.rect(self.screen, (200, 120, 0), (btn_ai_rect.x + 5, btn_ai_rect.y + 5, 400, 60), border_radius=30)
+        pygame.draw.rect(self.screen, color_ai, btn_ai_rect, border_radius=30)
+        ai_text = self.font_mid.render("Играть с ИИ", True, (80, 40, 0))
+        self.screen.blit(ai_text, (btn_ai_rect.centerx - ai_text.get_width() // 2,
+                                   btn_ai_rect.centery - ai_text.get_height() // 2))
+
+        color_pvp = (100, 200, 255) if btn_pvp_rect.collidepoint(mouse_pos) else (50, 150, 255)
+        pygame.draw.rect(self.screen, (0, 100, 200), (btn_pvp_rect.x + 5, btn_pvp_rect.y + 5, 400, 60),
+                         border_radius=30)
+        pygame.draw.rect(self.screen, color_pvp, btn_pvp_rect, border_radius=30)
+        pvp_text = self.font_mid.render("Играть с другом", True, (0, 40, 80))
+        self.screen.blit(pvp_text, (btn_pvp_rect.centerx - pvp_text.get_width() // 2,
+                                    btn_pvp_rect.centery - pvp_text.get_height() // 2))
+
+        return btn_ai_rect, btn_pvp_rect
+
+    def draw_game(self):
+        if self.bg_img: self.screen.blit(self.bg_img, (0, 0))
+
+        if self.game_table_img:
+            table_surf = self.game_table_img.copy()
+            table_surf.set_colorkey((0, 0, 0))
+            self.screen.blit(table_surf, (self.config["width"] // 2 - 450, self.config["height"] // 2 - 350))
+
+        if self.cat_left_img: self.screen.blit(self.cat_left_img, self.cat_left_pos)
+        if self.cat_right_img: self.screen.blit(self.cat_right_img, self.cat_right_pos)
+
+        self.paw_left.draw(self.screen)
+        self.paw_right.draw(self.screen)
+        self.ball.draw(self.screen)
+
+        score_text = self.font_score.render(f"{self.score_left}  :  {self.score_right}", True, (255, 255, 255))
+        self.screen.blit(score_text, (self.config["width"] // 2 - score_text.get_width() // 2, 30))
+
+        self.btn_pause_rect = pygame.Rect(self.config["width"] - 160, 20, 60, 60)
+        pygame.draw.rect(self.screen, (255, 200, 50), self.btn_pause_rect, border_radius=15)
+        pygame.draw.rect(self.screen, (80, 40, 0), (self.btn_pause_rect.x + 18, self.btn_pause_rect.y + 15, 8, 30),
+                         border_radius=4)
+        pygame.draw.rect(self.screen, (80, 40, 0), (self.btn_pause_rect.x + 34, self.btn_pause_rect.y + 15, 8, 30),
+                         border_radius=4)
+
+        self.btn_menu_rect = pygame.Rect(self.config["width"] - 80, 20, 60, 60)
+        pygame.draw.rect(self.screen, (255, 105, 180), self.btn_menu_rect, border_radius=15)
+        pygame.draw.polygon(self.screen, (255, 255, 255), [(self.btn_menu_rect.centerx, self.btn_menu_rect.y + 12),
+                                                           (self.btn_menu_rect.x + 12, self.btn_menu_rect.y + 28),
+                                                           (self.btn_menu_rect.right - 12, self.btn_menu_rect.y + 28)])
+        pygame.draw.rect(self.screen, (255, 255, 255), (self.btn_menu_rect.x + 18, self.btn_menu_rect.y + 28, 24, 20),
+                         border_radius=3)
+
+    def draw_pause(self):
+        overlay = pygame.Surface((self.config["width"], self.config["height"]))
+        overlay.set_alpha(150)
+        overlay.fill((0, 0, 0))
+        self.screen.blit(overlay, (0, 0))
+
+        pause_text = self.font_large.render("ПАУЗА", True, (255, 255, 255))
+        self.screen.blit(pause_text, (self.config["width"] // 2 - pause_text.get_width() // 2, 200))
+
+        resume_text = self.font_mid.render("Продолжить", True, (0, 0, 0))
+        menu_text = self.font_mid.render("В главное меню", True, (255, 255, 255))
+
+        btn_resume = pygame.Rect(0, 0, resume_text.get_width() + 60, 60)
+        btn_resume.center = (self.config["width"] // 2, 350)
+        pygame.draw.rect(self.screen, (100, 200, 100), btn_resume, border_radius=30)
+        self.screen.blit(resume_text, (btn_resume.centerx - resume_text.get_width() // 2,
+                                       btn_resume.centery - resume_text.get_height() // 2))
+
+        btn_menu = pygame.Rect(0, 0, menu_text.get_width() + 60, 60)
+        btn_menu.center = (self.config["width"] // 2, 440)
+        pygame.draw.rect(self.screen, (255, 105, 180), btn_menu, border_radius=30)
+        self.screen.blit(menu_text, (btn_menu.centerx - menu_text.get_width() // 2,
+                                     btn_menu.centery - menu_text.get_height() // 2))
+
+        return btn_resume, btn_menu
+
+    def save_result_json(self):
+        data = {
+            "player": self.player_name,
+            "date": str(datetime.datetime.now()),
+            "difficulty": self.difficulty,
+            "score_left": self.score_left,
+            "score_right": self.score_right
+        }
+        if not os.path.exists('results'): os.makedirs('results')
+        with open('results/results.json', 'a', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+            f.write('\n')
+
     def run(self):
         """
         Запускает и поддерживает основной цикл игры
@@ -178,6 +277,11 @@ class CatPong:
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+
+                if event.type == pygame.QUIT:
+                    self.save_result_json()
                     pygame.quit()
                     sys.exit()
 
