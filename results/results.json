@@ -1,7 +1,16 @@
-{
-    "player": "Artem",
-    "date": "2026-12-14 19:30:57.843957",
-    "difficulty": "normal",
-    "score_left": 3,
-    "score_right": 0
-}
+[
+    {
+        "player": "Игрок",
+        "date": "2026-12-16 22:09:50.437695",
+        "difficulty": "normal",
+        "score_left": 0,
+        "score_right": 2
+    },
+    {
+        "player": "Игрок",
+        "date": "2026-12-16 22:10:25.651521",
+        "difficulty": "normal",
+        "score_left": 0,
+        "score_right": 10
+    }
+]

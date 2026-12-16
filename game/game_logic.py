@@ -259,10 +259,30 @@ class CatPong:
             "score_left": self.score_left,
             "score_right": self.score_right
         }
-        if not os.path.exists('results'): os.makedirs('results')
-        with open('results/results.json', 'a', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-            f.write('\n')
+        
+        if not os.path.exists('results'):
+            os.makedirs('results')
+            
+        file_path = 'results/results.json'
+        
+        # Если файл уже существует, читаем старые данные
+        if os.path.exists(file_path) and os.path.getsize(file_path) > 0:
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    results = json.load(f)
+                    if not isinstance(results, list): # если старый формат (словарь), оборачиваем в список
+                        results = [results]
+            except json.JSONDecodeError:
+                results = []
+        else:
+            results = []
+
+        # Добавляем новую запись
+        results.append(data)
+
+        # Записываем весь список обратно в файл
+        with open(file_path, 'w', encoding='utf-8') as f:
+            json.dump(results, f, ensure_ascii=False, indent=4)
 
     def run(self):
         """
