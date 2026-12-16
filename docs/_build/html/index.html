@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Документация Милого Пинг-Понга &#8212; Милый Пинг-Понг  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-game.game_logic">
+<span id="id1"></span><h1>Документация Милого Пинг-Понга<a class="headerlink" href="#module-game.game_logic" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.game_logic.CatPong">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.game_logic.</span></span><span class="sig-name descname"><span class="pre">CatPong</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Игрок'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">difficulty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong" title="Link to this definition">¶</a></dt>
+<dd><p>Главный класс игры, управляющий состояниями, графикой и логикой</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.check_highscore">
+<span class="sig-name descname"><span class="pre">check_highscore</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.check_highscore" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, побит ли текущий рекорд</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.draw_game">
+<span class="sig-name descname"><span class="pre">draw_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.draw_game" title="Link to this definition">¶</a></dt>
+<dd><p>Отрисовывает игровой процесс: фон, стол, котов, лапки, мяч, счёт и кнопки паузы/меню</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.draw_menu">
+<span class="sig-name descname"><span class="pre">draw_menu</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.draw_menu" title="Link to this definition">¶</a></dt>
+<dd><p>Отрисовывает экран главного меню: фон, стол, заголовок, рекорд и кнопки выбора режима</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.draw_pause">
+<span class="sig-name descname"><span class="pre">draw_pause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.draw_pause" title="Link to this definition">¶</a></dt>
+<dd><p>Отрисовывает экран паузы с затемнением фона и кнопками «Продолжить» и «В меню»</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.load_highscore">
+<span class="sig-name descname"><span class="pre">load_highscore</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.load_highscore" title="Link to this definition">¶</a></dt>
+<dd><p>Загружает рекорд из текстового файла</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.load_image">
+<span class="sig-name descname"><span class="pre">load_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.load_image" title="Link to this definition">¶</a></dt>
+<dd><p>Загружает картинку и масштабирует её под нужный размер</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.remove_grey_bg">
+<span class="sig-name descname"><span class="pre">remove_grey_bg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.remove_grey_bg" title="Link to this definition">¶</a></dt>
+<dd><p>Удаляет серый фон с картинки (делает его прозрачным)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.remove_white_bg">
+<span class="sig-name descname"><span class="pre">remove_white_bg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.remove_white_bg" title="Link to this definition">¶</a></dt>
+<dd><p>Удаляет белый фон с картинки (делает его прозрачным)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.reset_ball">
+<span class="sig-name descname"><span class="pre">reset_ball</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.reset_ball" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает мяч в центр стола и задает случайное направление с учетом сложности</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.reset_game">
+<span class="sig-name descname"><span class="pre">reset_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.reset_game" title="Link to this definition">¶</a></dt>
+<dd><p>Сбрасывает игру в начальное состояние (счет, позиции объектов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.run" title="Link to this definition">¶</a></dt>
+<dd><p>Запускает и поддерживает основной цикл игры
+Обрабатывает события мыши, переключает экраны (меню, игра, пауза) 
+и вызывает соответствующие методы отрисовки</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.save_highscore">
+<span class="sig-name descname"><span class="pre">save_highscore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">score</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.save_highscore" title="Link to this definition">¶</a></dt>
+<dd><p>Сохраняет новый рекорд в файл, если он больше предыдущего</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.save_result_json">
+<span class="sig-name descname"><span class="pre">save_result_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.save_result_json" title="Link to this definition">¶</a></dt>
+<dd><p>Сохраняет результаты текущей игровой сессии в файл results/results.json</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game_logic.CatPong.set_icon">
+<span class="sig-name descname"><span class="pre">set_icon</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game_logic.CatPong.set_icon" title="Link to this definition">¶</a></dt>
+<dd><p>Устанавливает иконку окна игры</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-game.entities">
+<dt class="sig sig-object py" id="game.entities.Ball">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Ball</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Ball" title="Link to this definition">¶</a></dt>
+<dd><p>Класс мяча, отвечает за движение и отрисовку</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Ball.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Ball.move" title="Link to this definition">¶</a></dt>
+<dd><p>Двигает мяч согласно его скорости</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.GameObject">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">GameObject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.GameObject" title="Link to this definition">¶</a></dt>
+<dd><p>Базовый класс для всех игровых объектов, задает координаты и размеры</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.GameObject.get_rect">
+<span class="sig-name descname"><span class="pre">get_rect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.GameObject.get_rect" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает прямоугольник объекта для проверки коллизий</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.Paw">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Paw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Paw" title="Link to this definition">¶</a></dt>
+<dd><p>Класс лапки, которой игрок отбивает мяч</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Paw.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Paw.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Отрисовывает лапку на экране (или заглушку, если картинки нет)</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-main">Главный модуль запуска игры
+Обрабатывает аргументы командной строки и запускает игровой цикл</p>
+<dl class="py class" id="module-tests.test_game">
+<dt class="sig sig-object py" id="tests.test_game.TestGame">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tests.test_game.</span></span><span class="sig-name descname"><span class="pre">TestGame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tests.test_game.TestGame" title="Link to this definition">¶</a></dt>
+<dd><p>Тесты для проверки базовой логики игры</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tests.test_game.TestGame.test_ball_move">
+<span class="sig-name descname"><span class="pre">test_ball_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tests.test_game.TestGame.test_ball_move" title="Link to this definition">¶</a></dt>
+<dd><p>Проверяет, что мяч движется в правильном направлении</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">Милый Пинг-Понг</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Ева Курбатова и Артем Ширшов.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
