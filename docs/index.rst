@@ -9,3 +9,6 @@
 
 .. automodule:: main
    :members:
+
+.. automodule:: tests.test_game
+   :members:
